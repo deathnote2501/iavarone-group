@@ -66,10 +66,14 @@ test("privacy policy explicitly names the SAS as data controller", async ({ page
   await expect(controller).not.toContainText(/SASU|entreprise individuelle/i);
 });
 
-for (const path of ["/mentions-legales", "/confidentialite"]) {
+// Date of the last real change of each page (the privacy policy gained the anonymous counter on 2026-12-02).
+for (const [path, updated] of [
+  ["/mentions-legales", /18\s+octobre\s+2026/],
+  ["/confidentialite", /2\s+décembre\s+2026/],
+] as const) {
   test(`${path}: corrected page carries the fixed update date`, async ({ page }) => {
     await page.goto(path);
-    await expect(page.locator("main")).toContainText(/18\s+octobre\s+2026/);
+    await expect(page.locator("main")).toContainText(updated);
   });
 }
 
