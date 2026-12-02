@@ -3,7 +3,7 @@
 Document de passation pour reprendre le travail SEO de iavarone-group.fr.
 Objectif du site (cf. `CLAUDE.md`) : capter du trafic organique régional **et**
 national sur des thématiques non couvertes par les autres sites du groupe, pour
-être contacté (RDV sur rdv.jeromeiavarone.fr / email / téléphone).
+recevoir des demandes par [prise de rendez-vous](https://rdv.jeromeiavarone.fr/), email ou téléphone.
 
 ## ⚠️ Contraintes business à NE JAMAIS oublier
 
@@ -45,14 +45,13 @@ Régénérer après toute modif des villes/services. Coût observé : ~0,08 $ (a
 
 ## Pilotage de l'indexation (déjà en place)
 
-`src/lib/seo-volumes.ts` (auto-généré) expose `shouldIndexCity()` et
-`sitemapPriorityCity()`, consommés par :
-- `src/app/[service]/[city]/page.tsx` → `robots: { index }` (noindex si volume 0)
-- `src/app/sitemap.ts` → exclusion des noindex + priorité dérivée du volume
+`src/lib/seo-index.ts` combine les volumes de `src/lib/seo-volumes.ts` (auto-généré)
+et les exclusions liées au partage des requêtes entre sites du groupe. Les règles
+alimentent les directives robots des fiches locales et le sitemap.
 
-Stratégie retenue : **conservatrice** → 18 pages ville indexées (demande réelle +
-grandes villes « à arbitrer »), 33 petites villes à 0 volume en `noindex`.
-Verdict par défaut pour un combo inconnu = `review` (= indexé).
+La grille contient **13 fiches locales indexables** et **38 fiches en `noindex`**
+(production vérifiée le 2 décembre 2026). Un combo inconnu est classé `review`
+par le filtre de volume.
 
 ## Ce qui est FAIT (commits sur `main`)
 
@@ -83,8 +82,8 @@ Verdict par défaut pour un combo inconnu = `review` (= indexé).
 ### Nouveaux articles (optionnel)
 
 Format à respecter (voir articles dans `src/lib/articles.ts`) : blocs typés
-`p` / `h2` / `ul` / `quote`, intro accrocheuse → H2 structurés → listes concrètes
-→ citation → **lien naturel vers l'offre (OPCO only)** → `faq[]` ciblant les
+`p` / `h2` / `ul` / `quote` / `link` / `booking`, introduction avec réponse
+directe, sections concrètes, lien contextuel ou RDV, puis `faq[]` ciblant les
 « People Also Ask ». `category` ∈ `"Conseil IA" | "Formation IA" | "Agents IA"`.
 Ajouter dans le tableau `ARTICLES` (indexation, sitemap et listing automatiques).
 Les 361 mots-clés ciblables sont dans

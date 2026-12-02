@@ -49,6 +49,12 @@ Canonical contact/à propos/légal, sitemap nettoyé, attribution Qualiopi corri
 
 Contrôles : lint, types, build, smoke et tests SEO ciblés. Rapport : [.seo-boost-logs/rapport-2026-09-12-audit.md](.seo-boost-logs/rapport-2026-09-12-audit.md). Audit transversal et refonte proposée des routines dans le dépôt frère `iac_seo`.
 
+## Visibilité et clics Google · décembre 2026
+
+Le guide de prompt engineering présente le programme de formation et reçoit trois liens contextuels. Paris détaille le premier rendez-vous de conseil. À Annecy, la page formation présente les ateliers en entreprise et la page agent IA explique l'aide à la mise en place. Chaque fiche marque a une description dédiée de 155 caractères maximum.
+
+Relecture Search Console le **30 décembre 2026**, avec les positions de départ et les preuves de livraison dans le [rapport du 2 décembre](.seo-boost-logs/rapport-2026-12-02-ctr-top10.md).
+
 ## Images — septembre 2026
 
 La page Marques possède une nouvelle illustration de cadrage de projet, à la place du panorama répété. Le panorama d’accueil est conservé en WebP (168 Ko contre 2,4 Mo). Portrait et vidéo conservés. [Audit et provenance](docs/5-sources/images-2026-09/README.md).
