@@ -151,7 +151,9 @@ export default async function ServiceCityPage({ params }: PageProps) {
           <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             {override?.h1 ?? service.longTitle(city.name)}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-[var(--color-ink-muted)]">{service.intro(city.name)}</p>
+          <p className="mt-6 max-w-2xl text-lg text-[var(--color-ink-muted)]">
+            {override?.heroIntro ?? service.intro(city.name)}
+          </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">
@@ -195,6 +197,52 @@ export default async function ServiceCityPage({ params }: PageProps) {
           </div>
         </section>
       )}
+
+      {override?.sections?.map((section) => (
+        <section key={section.h2} className="container-page py-12">
+          <div className="max-w-3xl">
+            <h2 className="text-3xl font-semibold tracking-tight">{section.h2}</h2>
+            {section.body?.map((paragraph) => (
+              <p key={paragraph} className="mt-4 text-[var(--color-ink-muted)]">{paragraph}</p>
+            ))}
+            {section.items && (
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--color-ink-muted)]">
+                {section.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            )}
+            {section.comparison && (
+              <table className="mt-6 w-full border-collapse text-left text-sm">
+                <thead className="bg-[var(--color-surface-alt)]">
+                  <tr className="border-b border-[var(--color-line)]">
+                    <th scope="col" className="px-2 py-3 sm:px-4">Critère</th>
+                    <th scope="col" className="px-2 py-3 sm:px-4">Cabinet de conseil</th>
+                    <th scope="col" className="px-2 py-3 sm:px-4">Consultant indépendant</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.comparison.map((row) => (
+                    <tr key={row.criterion} className="border-b border-[var(--color-line)] align-top">
+                      <th scope="row" className="px-2 py-3 font-medium sm:px-4">{row.criterion}</th>
+                      <td className="px-2 py-3 text-[var(--color-ink-muted)] sm:px-4">{row.cabinet}</td>
+                      <td className="px-2 py-3 text-[var(--color-ink-muted)] sm:px-4">{row.independent}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            {section.booking && (
+              <div className="mt-6">
+                <Button asChild size="lg">
+                  <BookingLink location="milieu">
+                    <Calendar className="h-4 w-4" aria-hidden />
+                    {BOOKING_CTA.label}
+                  </BookingLink>
+                </Button>
+              </div>
+            )}
+          </div>
+        </section>
+      ))}
 
       {override?.servedArea && (
         <section className="container-page py-16" aria-labelledby="zone-intervention">

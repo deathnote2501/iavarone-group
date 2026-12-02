@@ -104,6 +104,8 @@ export const BRANDS = [
     tagline: "Formation IA générative — Qualiopi",
     // JSON-LD wording: the displayed tagline also builds the /marques title, which stays as is.
     schemaTagline: "Formation IA générative (organismes partenaires certifiés Qualiopi)",
+    metaDescription: "Jérôme Iavarone forme les équipes à ChatGPT, Claude et Gemini. Formations avec des partenaires certifiés Qualiopi, finançables par l'OPCO.",
+    lastModified: "2026-12-02",
     description:
       "Formations Claude, ChatGPT, Gemini, Vibe Coding, automatisation n8n/Make. 1 000+ professionnels formés depuis 2020.",
     url: "https://jeromeiavarone.fr",
@@ -127,6 +129,8 @@ export const BRANDS = [
     slug: "iavarone-conseil",
     name: "IAvarone Conseil",
     tagline: "Applications métier sur mesure pour PME",
+    metaDescription: "IAvarone Conseil développe des applications métier sur mesure pour les PME et ETI et intègre l'IA à leurs outils de travail.",
+    lastModified: "2026-12-02",
     description:
       "Apps web, dashboards, CRM/ERP légers, intégration IA dans vos outils existants. Livré en 4–8 semaines, 5–20 k€.",
     url: "https://iavarone-conseil.fr",
@@ -152,6 +156,8 @@ export const BRANDS = [
     tagline: "Agents IA autonomes pour PME/ETI",
     // Title Google dédié à la fiche de marque (évite la cannibalisation avec la home de employe-ia.fr)
     metaTitle: "Employé IA — marque du Groupe IAvarone",
+    metaDescription: "Employé IA déploie des agents IA supervisés et sur mesure pour les PME et ETI, de la prospection au support client.",
+    lastModified: "2026-12-02",
     description:
       "Prospection B2B, support N1, relances WhatsApp, SEO. Setup à partir de 1 850€ + abonnement mensuel sans engagement.",
     url: "https://employe-ia.fr",
@@ -175,6 +181,8 @@ export const BRANDS = [
     slug: "kaliio",
     name: "Kaliio",
     tagline: "SaaS Qualiopi pour organismes de formation",
+    metaDescription: "Kaliio simplifie la gestion des organismes de formation : émargement numérique, documents administratifs et suivi Qualiopi. Version gratuite.",
+    lastModified: "2026-12-02",
     description:
       "Émargement numérique, génération de docs, conformité Qualiopi. Gratuit, conçu avec une évaluatrice COFRAC. 100+ OF utilisateurs.",
     url: "https://kaliio.fr",
@@ -198,6 +206,8 @@ export const BRANDS = [
     slug: "kaliopi",
     name: "Kaliopi",
     tagline: "Logiciel de conformité Qualiopi tout-en-un",
+    metaDescription: "Kaliopi aide les formateurs et organismes de formation à suivre les indicateurs Qualiopi, réunir leurs preuves et préparer leurs audits.",
+    lastModified: "2026-12-02",
     description:
       "Pilotage des 32 indicateurs Qualiopi, génération automatique des justificatifs (preuves, BPF, conventions), espace auditeur et bibliothèque réglementaire. Gratuit, Premium à 22,90 €/mois.",
     url: "https://kaliopi.io",
@@ -221,6 +231,8 @@ export const BRANDS = [
     slug: "rgaa-ia",
     name: "Conform-RGAA",
     tagline: "Audit accessibilité RGAA assisté par IA",
+    metaDescription: "Conform-RGAA aide les PME, agences web et collectivités à auditer l'accessibilité de leurs sites et à préparer leurs documents RGAA.",
+    lastModified: "2026-12-02",
     description:
       "4 documents légaux RGAA prêts à publier (déclaration, schéma, plan, bilan). Pack 3 ans à 290€, conforme EAA 2025.",
     url: "https://rgaa-ia.fr",
@@ -244,6 +256,8 @@ export const BRANDS = [
     slug: "mecaindus",
     name: "MecaIndus",
     tagline: "E-commerce B2B de fournitures industrielles techniques",
+    metaDescription: "MecaIndus vend en ligne des roulements, de la visserie et des fournitures techniques aux ateliers de maintenance et PME industrielles.",
+    lastModified: "2026-12-02",
     description:
       "268 000+ références techniques (roulements, visserie inox, transmission, pneumatique, étanchéité) en distribution directe par colis. Fiches normées DIN/ISO/EN, prix HT sans inscription.",
     url: "https://mecaindus.com",
@@ -267,6 +281,8 @@ export const BRANDS = [
     slug: "crm-ia",
     name: "CRM IA",
     tagline: "CRM sur mesure avec agents IA intégrés",
+    metaDescription: "CRM IA développe des CRM sur mesure pour les PME, avec des agents IA intégrés. Vous restez propriétaire du code et des données.",
+    lastModified: "2026-12-02",
     description:
       "Le CRM d'une PME développé from scratch, avec les agents IA branchés nativement sur le pipeline. Propriété du code et de la donnée, hébergement en France, pas d'abonnement par siège.",
     url: "https://crm-ia.fr",

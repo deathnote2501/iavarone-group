@@ -14,6 +14,8 @@ export interface CityServiceOverride {
   metaTitle?: string;
   /** Remplace le H1 (par défaut service.longTitle(city)). */
   h1?: string;
+  /** Réponse courte sous le H1, à la place de l'introduction générique. */
+  heroIntro?: string;
   /** Section « zone d'intervention » nommant les communes desservies autour de la ville (faits vrais uniquement). */
   servedArea?: { h2: string; intro: string; communes: string[]; notes: string[] };
   /** Date du dernier changement réel de la page (ISO), reprise comme lastmod du sitemap. */
@@ -25,6 +27,13 @@ export interface CityServiceOverride {
    * premiers mots) : format answer-first, lisible par les moteurs génératifs.
    */
   answerFirst?: { h2: string; body: string[] };
+  sections?: {
+    h2: string;
+    body?: string[];
+    items?: string[];
+    comparison?: { criterion: string; cabinet: string; independent: string }[];
+    booking?: true;
+  }[];
   /** Questions ajoutées à la FAQ de service : rendues ET injectées en FAQPage. */
   extraFaq?: { q: string; a: string }[];
   /** Liens internes contextuels, ancres variées (le template gère déjà villes et services). */
@@ -36,11 +45,41 @@ export interface CityServiceOverride {
 type ComboKey = `${ServiceSlug}/${string}`;
 
 export const CITY_SERVICE_OVERRIDES: Partial<Record<ComboKey, CityServiceOverride>> = {
+  "agent-ia/annecy": {
+    metaTitle: "Agent IA à Annecy : création et mise en place pour PME",
+    metaDescription:
+      "Besoin d'aide pour mettre en place un agent IA à Annecy ? Cadrage, création et suivi pour les PME. Premier échange gratuit de 30 minutes.",
+    heroIntro:
+      "IAvarone Group aide les PME d'Annecy à créer et mettre en place un agent IA dans leurs outils. Nous choisissons avec vous une tâche à automatiser, préparons les règles de validation humaine, puis suivons les premiers résultats. Le premier échange est gratuit et dure 30 minutes.",
+    lastModified: "2026-12-02",
+  },
   // Expérience SEO iac_seo 2026-11-04-a97bdb : les requêtes GSC sont « formateur ia <commune du Grand Annecy> ».
   "formation-ia/annecy": {
     metaTitle: "Formation IA générative à Annecy et Grand Annecy",
     h1: "Formation IA générative à Annecy et Grand Annecy",
-    lastModified: "2026-11-04",
+    lastModified: "2026-12-02",
+    metaDescription:
+      "Formateur IA à Annecy et dans le Grand Annecy. Formation sur mesure, financement OPCO selon dossier. 4.9/5, 1000+ professionnels formés.",
+    sections: [
+      {
+        h2: "Formation IA pour les entreprises d'Annecy",
+        body: [
+          "En intra-entreprise, vos salariés se forment ensemble sur leurs propres cas de travail. Le programme s'adapte aux métiers et au niveau de l'équipe, avec des ateliers dans vos locaux à Annecy ou à distance.",
+          "Les formations faisant l'objet d'une demande de financement sont réalisées avec des partenaires certifiés Qualiopi. Votre OPCO peut prendre en charge la formation selon votre dossier et son accord.",
+        ],
+      },
+      {
+        h2: "Formation création de contenu avec l'IA à Annecy",
+        body: [
+          "En atelier, votre équipe part d'un contenu qu'elle doit réellement produire, par exemple une fiche produit ou une publication LinkedIn.",
+        ],
+        items: [
+          "Préparer un brief avec le public, l'objectif, le ton et les informations vérifiées à utiliser.",
+          "Produire un brouillon avec ChatGPT, Claude ou Gemini, puis décliner le texte pour un autre canal.",
+          "Vérifier les faits, retravailler le style et conserver une consigne réutilisable pour les prochains contenus.",
+        ],
+      },
+    ],
     servedArea: {
       h2: "Zone d'intervention : Annecy et Grand Annecy",
       intro:
@@ -143,12 +182,43 @@ export const CITY_SERVICE_OVERRIDES: Partial<Record<ComboKey, CityServiceOverrid
   "conseil-ia/paris": {
     metaTitle: "Consultant IA à Paris : audit, expert et conseil en IA générative",
     metaDescription:
-      "Consultant IA générative indépendant à Paris : audit IA livré en 2 semaines (3 à 6 k€), cas d'usage chiffrés, mise en œuvre en 4 à 8 semaines. Facturé au livrable, pas en régie. Premier cadrage gratuit de 30 minutes.",
+      "Cabinet de conseil ou consultant IA à Paris ? Comparez les deux formats et réservez un premier rendez-vous gratuit de 30 minutes avec Jérôme Iavarone.",
+    lastModified: "2026-12-02",
+    sections: [
+      {
+        h2: "Cabinet de conseil en IA à Paris ou consultant indépendant : que choisir ?",
+        comparison: [
+          {
+            criterion: "Périmètre",
+            cabinet: "Peut mobiliser plusieurs spécialités pour un projet qui concerne plusieurs métiers.",
+            independent: "Adapté à un périmètre ciblé, par exemple chiffrer un cas d'usage puis le mettre en œuvre.",
+          },
+          {
+            criterion: "Interlocuteurs",
+            cabinet: "Demandez qui anime les ateliers, qui réalise la mission et qui assure le suivi.",
+            independent: "Avec Jérôme Iavarone, vous échangez directement avec la personne qui réalise la mission.",
+          },
+          {
+            criterion: "Facturation",
+            cabinet: "Le prix peut être établi au forfait ou au temps passé, selon la proposition.",
+            independent: "Jérôme Iavarone facture au livrable. Demandez quels livrables et quel suivi sont inclus.",
+          },
+        ],
+      },
+      {
+        h2: "Premier rendez-vous avec un consultant IA : comment il se déroule",
+        body: [
+          "Le premier rendez-vous avec Jérôme Iavarone est gratuit et dure 30 minutes. Préparez un exemple de tâche qui prend du temps, les outils utilisés et le résultat que vous aimeriez obtenir. Un ordre de grandeur du temps passé suffit pour commencer.",
+          "Ensemble, vous évaluez si l'IA peut aider sur cette tâche et ce qu'il faudrait vérifier avant d'investir. Vous repartez avec une première piste à examiner et une prochaine étape adaptée à votre besoin.",
+        ],
+        booking: true,
+      },
+    ],
     answerFirst: {
       h2: "Consultant, expert ou conseil en IA générative à Paris : par où commencer ?",
       body: [
         "Pour une PME, une ETI ou une scale-up parisienne, la réponse courte : commencez par un audit court et chiffré, pas par un outil. Un audit IA est livré en 2 semaines pour 3 à 6 k€, et se conclut par 3 à 5 cas d'usage priorisés avec leur gain estimé. La mise en œuvre suit en 4 à 8 semaines, pour 5 à 20 k€. Le premier cadrage de 30 minutes est gratuit, et sert d'abord à vérifier qu'il existe un vrai retour sur investissement : s'il n'y en a pas, autant le savoir avant de dépenser.",
-        "À Paris, les termes « consultant IA », « consultant IA générative », « expert IA » et « cabinet de conseil IA » recouvrent des réalités très différentes. Un grand cabinet facture des jours de conseil en régie et repart avec un rapport ; ici, l'intervention est cadrée, réalisée et livrée par une seule personne, Jérôme Iavarone, consultant en IA générative depuis 2020, facturée au livrable et non au temps passé. Vous parlez directement à celui qui exécute la mission, du cadrage jusqu'à la mise en production, sans strate intermédiaire.",
+        "Jérôme Iavarone, consultant en IA générative depuis 2020, assure le cadrage, la réalisation et la livraison de la mission. La prestation est facturée au livrable et vous échangez avec le même interlocuteur jusqu'à la mise en production.",
         "Concrètement pour une entreprise parisienne : le cadrage et la restitution se font sur site (Paris est à 3h30 de Clermont-Ferrand en train direct), le développement en distanciel pour contenir le coût. Les déplacements sont inclus dans le forfait. Cette organisation convient autant à un siège du CAC 40 qui teste un premier cas d'usage qu'à une scale-up SaaS qui veut industrialiser une automatisation.",
       ],
     },
@@ -167,7 +237,7 @@ export const CITY_SERVICE_OVERRIDES: Partial<Record<ComboKey, CityServiceOverrid
       },
       {
         q: "Consultant IA indépendant ou grand cabinet parisien : lequel pour une PME ou une ETI ?",
-        a: "Un grand cabinet apporte une marque et des effectifs, mais facture en jours-homme, mobilise souvent des profils juniors sur le terrain et cadre le besoin sans porter la mise en production. Un indépendant expérimenté engage un seul interlocuteur du diagnostic à la livraison, facture au résultat et reste joignable après la mission. Pour une PME ou une ETI qui veut un premier cas d'usage réellement déployé plutôt qu'un rapport, le second modèle limite le risque et le délai.",
+        a: "Un cabinet peut réunir plusieurs spécialistes si le projet touche différents métiers. Un indépendant peut accompagner directement une PME ou une ETI sur un premier cas d'usage bien délimité. Comparez les personnes qui interviendront, les livrables prévus et les modalités de suivi.",
       },
       {
         q: "Combien coûte un audit IA à Paris ?",

@@ -7,12 +7,16 @@ export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] }
-  | { type: "quote"; text: string };
+  | { type: "quote"; text: string }
+  | { type: "link"; before: string; anchor: string; href: string; after: string }
+  | { type: "booking" };
 
 export interface Article {
   slug: string;
   title: string;
   description: string;
+  metaTitle?: string;
+  metaDescription?: string;
   category: "Conseil IA" | "Formation IA" | "Agents IA";
   datePublished: string; // ISO
   dateModified: string; // ISO
@@ -213,7 +217,7 @@ export const ARTICLES: readonly Article[] = [
       "Comment écrire un bon prompt ChatGPT : l'anatomie d'un prompt efficace, des modèles prêts à l'emploi, les erreurs courantes et des exemples concrets pour obtenir de meilleures réponses.",
     category: "Formation IA",
     datePublished: "2026-06-03",
-    dateModified: "2026-06-03",
+    dateModified: "2026-12-02",
     readingMinutes: 7,
     blocks: [
       {
@@ -224,6 +228,13 @@ export const ARTICLES: readonly Article[] = [
       {
         type: "p",
         text: "Un prompt est l'instruction que vous donnez à ChatGPT (ou à Claude, Gemini, etc.). Ce n'est pas une simple question : c'est un brief. Plus le brief est précis sur le contexte, l'objectif et le format attendu, plus la réponse est utile. Un prompt vague produit une réponse vague.",
+      },
+      {
+        type: "link",
+        before: "Pour apprendre cette méthode en équipe, consultez le",
+        anchor: "guide et programme de formation au prompt engineering",
+        href: "/ressources/prompt-engineering-guide",
+        after: ".",
       },
       { type: "h2", text: "L'anatomie d'un bon prompt : rôle, contexte, tâche, format" },
       {
@@ -291,12 +302,19 @@ export const ARTICLES: readonly Article[] = [
       "Guide pratique pour utiliser ChatGPT : créer un compte, version gratuite ou payante, premiers usages utiles au travail, limites à connaître et bonnes pratiques de confidentialité.",
     category: "Formation IA",
     datePublished: "2026-06-03",
-    dateModified: "2026-06-03",
+    dateModified: "2026-12-02",
     readingMinutes: 6,
     blocks: [
       {
         type: "p",
         text: "ChatGPT est devenu l'outil d'entrée dans l'IA générative pour des millions de professionnels. Mais entre l'effet de mode et les usages réellement utiles au travail, il y a un monde. Voici comment démarrer concrètement et en tirer une vraie valeur dès la première heure.",
+      },
+      {
+        type: "link",
+        before: "Pour approfondir l'écriture et le test de consignes après cette prise en main, découvrez notre",
+        anchor: "formation au prompt engineering et son guide pratique",
+        href: "/ressources/prompt-engineering-guide",
+        after: ".",
       },
       { type: "h2", text: "Créer un compte et choisir sa version" },
       {
@@ -359,15 +377,39 @@ export const ARTICLES: readonly Article[] = [
     title: "Prompt engineering : le guide complet (techniques et exemples)",
     description:
       "Qu'est-ce que le prompt engineering et comment le maîtriser : techniques avancées (few-shot, chaîne de raisonnement, itération), exemples concrets et erreurs à éviter pour des résultats fiables.",
+    metaTitle: "Formation prompt engineering : guide et programme",
+    metaDescription:
+      "Guide et formation au prompt engineering pour les pros : exercices sur ChatGPT, Claude et Gemini, formats inter ou intra et financement OPCO.",
     category: "Formation IA",
     datePublished: "2026-06-03",
-    dateModified: "2026-06-03",
+    dateModified: "2026-12-02",
     readingMinutes: 8,
     blocks: [
       {
         type: "p",
-        text: "Le prompt engineering est l'art de formuler des instructions pour obtenir d'un modèle d'IA des réponses précises, fiables et reproductibles. Loin d'être un truc de spécialiste, c'est devenu une compétence professionnelle de base — celle qui distingue ceux qui « bidouillent » ChatGPT de ceux qui en font un vrai levier de productivité.",
+        text: "Le prompt engineering consiste à formuler et à tester les consignes données à un modèle d'IA pour obtenir des réponses que l'on peut vérifier et réutiliser. Ce guide présente la formation et les techniques à pratiquer, avec un exemple avant et après.",
       },
+      {
+        type: "p",
+        text: "Une formation au prompt engineering apprend aux professionnels à rédiger, tester et améliorer leurs consignes sur ChatGPT, Claude ou Gemini. En une journée type, les participants travaillent sur un cas métier et repartent avec des prompts réutilisables. La formation peut être prise en charge par l'OPCO, selon son accord.",
+      },
+      { type: "h2", text: "Formation prompt engineering : programme, durée, financement" },
+      {
+        type: "p",
+        text: "La formation s'adresse aux salariés, indépendants et dirigeants qui veulent utiliser l'IA générative dans leur travail, que ce soit pour rédiger, synthétiser ou analyser des documents. Elle se déroule en interentreprises ou pour votre seule équipe, en présentiel ou à distance. Le programme ci-dessous correspond à une journée type, dont le contenu s'adapte à vos usages.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Matin : partir d'un exemple métier et écrire une consigne qui précise le contexte, le résultat attendu et le format de réponse.",
+          "Après-midi : tester les consignes sur des cas de travail, comparer les résultats, repérer les erreurs et construire des modèles de prompts réutilisables.",
+        ],
+      },
+      {
+        type: "p",
+        text: "La formation est réalisée avec des partenaires certifiés Qualiopi. Une prise en charge par votre OPCO est possible, selon votre dossier et son accord.",
+      },
+      { type: "booking" },
       { type: "h2", text: "Qu'est-ce que le prompt engineering ?" },
       {
         type: "p",
@@ -402,11 +444,6 @@ export const ARTICLES: readonly Article[] = [
         type: "p",
         text: "Prompt faible : « Écris un post LinkedIn sur l'IA. » Prompt travaillé : « Tu es un dirigeant de PME industrielle. Rédige un post LinkedIn de 150 mots qui raconte comment ton équipe a gagné du temps grâce à l'IA sur la rédaction des comptes rendus. Ton authentique, première personne, une phrase d'accroche forte, pas de hashtags génériques. » Le second produit un texte publiable ; le premier, un brouillon générique.",
       },
-      { type: "h2", text: "Se former au prompt engineering" },
-      {
-        type: "p",
-        text: "Le prompt engineering s'apprend vite et se perfectionne avec la pratique sur ses propres cas d'usage. Pour une équipe, une formation dédiée (prompts, automatisation, agents) accélère fortement la montée en compétence. Les parcours d'IAvarone Group couvrent ces techniques sur ChatGPT, Claude et Gemini, sont réalisés avec des partenaires certifiés Qualiopi et finançables par votre OPCO.",
-      },
     ],
     faq: [
       {
@@ -418,8 +455,12 @@ export const ARTICLES: readonly Article[] = [
         a: "Non : les bases s'acquièrent en quelques heures (rôle, contexte, tâche, format). Les techniques avancées (few-shot, chaîne de raisonnement, itération) se maîtrisent ensuite avec la pratique sur ses propres cas d'usage. C'est l'une des compétences IA les plus rentables à acquérir.",
       },
       {
-        q: "Existe-t-il une formation au prompt engineering ?",
-        a: "Oui. IAvarone Group propose des formations IA générative couvrant le prompt engineering sur ChatGPT, Claude et Gemini, construites sur vos cas d'usage réels, réalisées avec des partenaires certifiés Qualiopi et finançables par votre OPCO.",
+        q: "Combien de temps dure une formation au prompt engineering ?",
+        a: "Le programme type tient sur une journée, avec des exercices sur des cas métier. La durée et le programme se définissent avec vous en fonction du niveau et des usages des participants.",
+      },
+      {
+        q: "Comment financer une formation au prompt engineering avec son OPCO ?",
+        a: "Demandez le programme et le devis, puis vérifiez auprès de votre OPCO les conditions de prise en charge avant la session. La formation est réalisée avec des partenaires certifiés Qualiopi. La prise en charge dépend de votre dossier et de l'accord de votre OPCO.",
       },
     ],
   },

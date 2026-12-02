@@ -151,6 +151,7 @@ for (const path of [
   "/notre-organisation",
   "/a-propos",
   "/ressources/roi-ia-generative-pme",
+  "/ressources/prompt-engineering-guide",
 ]) {
   test(`every booking link of ${path} declares a known location`, async ({ page }) => {
     await page.goto(path);

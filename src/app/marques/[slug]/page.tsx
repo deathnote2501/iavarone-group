@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!brand) return {};
   const url = `${SITE.url}/marques/${brand.slug}`;
   const title = brand.metaTitle ?? `${brand.name} — ${brand.tagline}`;
-  const description = brand.longDescription.slice(0, 160);
+  const description = brand.metaDescription;
   return {
     // metaTitle is a deliberate standalone title — bypass the layout title template
     title: brand.metaTitle ? { absolute: brand.metaTitle } : title,

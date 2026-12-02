@@ -13,6 +13,16 @@ test("formation-ia/annecy: title, H1, zone d'intervention and elision", async ({
   const text = await page.locator("main").innerText();
   expect(text).toContain("entreprises d'Annecy");
   expect(text).not.toContain("de Annecy");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^Formateur IA à Annecy et dans le Grand Annecy/);
+  await expect(page.getByRole("heading", { name: "Formation IA pour les entreprises d'Annecy", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Formation création de contenu avec l'IA à Annecy", level: 2 })).toBeVisible();
+});
+
+test("agent-ia/annecy: the title and hero answer describe help setting up an agent", async ({ page }) => {
+  await page.goto("/agent-ia/annecy");
+  await expect(page).toHaveTitle(/^Agent IA à Annecy : création et mise en place pour PME/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^Besoin d'aide pour mettre en place un agent IA à Annecy/);
+  await expect(page.locator("h1 + p")).toContainText("aide les PME d'Annecy à créer et mettre en place un agent IA");
 });
 
 test("elision does not alter consonant cities; zone only on Annecy", async ({ page }) => {
@@ -22,9 +32,13 @@ test("elision does not alter consonant cities; zone only on Annecy", async ({ pa
   await expect(page.getByRole("heading", { name: /Zone d'intervention/ })).toHaveCount(0);
 });
 
-test("sitemap gives a lastmod to formation-ia/annecy only", async ({ request }) => {
+test("sitemap dates edited routes and omits lastmod on a city without a dated change", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   const entry = (u: string) => xml.split("<url>").find((b) => b.includes(`<loc>${u}</loc>`)) ?? "";
-  expect(entry("https://iavarone-group.fr/formation-ia/annecy")).toContain("<lastmod>2026-11-04");
-  expect(entry("https://iavarone-group.fr/formation-ia/lyon")).not.toContain("<lastmod>");
+  for (const path of ["/formation-ia/annecy", "/agent-ia/annecy", "/conseil-ia/paris", "/ressources/prompt-engineering-guide", "/marques/kaliopi"]) {
+    expect(entry(`https://iavarone-group.fr${path}`)).toContain("<lastmod>2026-12-02");
+  }
+  const lyon = entry("https://iavarone-group.fr/formation-ia/lyon");
+  expect(lyon).toContain("/formation-ia/lyon</loc>");
+  expect(lyon).not.toContain("<lastmod>");
 });

@@ -17,8 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" ? 1 : path === "/marques" || path === "/references" ? 0.8 : 0.7,
   }));
 
-  const serviceHubs: MetadataRoute.Sitemap = Object.keys(SERVICES).map((slug) => ({
+  const serviceHubs: MetadataRoute.Sitemap = Object.values(SERVICES).map(({ slug, hubLastModified }) => ({
     url: `${SITE.url}/${slug}`,
+    ...(hubLastModified ? { lastModified: hubLastModified } : {}),
     changeFrequency: "weekly",
     priority: 0.8,
   }));
@@ -40,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const brandPages: MetadataRoute.Sitemap = BRANDS.map((b) => ({
     url: `${SITE.url}/marques/${b.slug}`,
+    lastModified: b.lastModified,
     changeFrequency: "monthly",
     priority: 0.7,
   }));

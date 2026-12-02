@@ -19,6 +19,10 @@ function blockToText(block: Block): string {
       return `> ${block.text}`;
     case "ul":
       return block.items.map((item) => `- ${item}`).join("\n");
+    case "link":
+      return `${block.before} [${block.anchor}](${new URL(block.href, SITE.url)})${block.after}`;
+    case "booking":
+      return `Prendre rendez-vous : ${SITE.contact.booking}`;
   }
 }
 

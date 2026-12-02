@@ -35,12 +35,12 @@ export interface Service {
   hubMetaDescription: string;
   hubH1: string;
   hubLede: string;
-  /** `link` ajoute une phrase complémentaire terminant la section, avec un lien
-   * contextuel vers la marque du groupe qui porte le sujet (maillage inter-domaines). */
+  hubLastModified?: string;
+  /** Liens contextuels vers les ressources, les pages locales ou les marques du groupe. */
   hubSections: {
     h2: string;
     body: string;
-    link?: { before: string; anchor: string; href: string; after: string };
+    links?: { before: string; anchor: string; href: string; after: string }[];
   }[];
 }
 
@@ -149,6 +149,7 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     hubMetaDescription:
       "Formation IA et IA générative en entreprise : ChatGPT, Claude, Gemini, automatisation n8n/Make. Avec des partenaires certifiés Qualiopi, financement OPCO selon dossier. 1 000+ pros formés, 4,9/5.",
     hubH1: "Formation IA générative pour les entreprises et les pros",
+    hubLastModified: "2026-12-02",
     hubLede:
       "Montez en compétence sur l'IA générative : ChatGPT, Claude, Gemini, prompt engineering, automatisation n8n/Make et Vibe Coding. Formations sur mesure avec des partenaires certifiés Qualiopi, finançables selon votre dossier et l’accord de votre OPCO, en présentiel en Auvergne-Rhône-Alpes ou en ligne partout en France.",
     hubSections: [
@@ -159,12 +160,20 @@ export const SERVICES: Record<ServiceSlug, Service> = {
       {
         h2: "Formation ChatGPT, Claude & Gemini",
         body: "Prise en main des principaux assistants IA (ChatGPT, Claude, Gemini), prompt engineering, exploitation des contextes longs et premiers agents. Des ateliers pratiques sur vos propres cas d'usage, pas des slides génériques.",
-        link: {
-          before: "Les équipes déjà à l'aise avec Claude peuvent aller plus loin avec la",
-          anchor: "formation Claude Cowork",
-          href: "https://jeromeiavarone.fr/formation-claude-cowork",
-          after: ", consacrée à l'agent IA de bureau d'Anthropic qui travaille directement dans vos fichiers.",
-        },
+        links: [
+          {
+            before: "Pour apprendre à rédiger et tester vos consignes, consultez le",
+            anchor: "guide et programme de formation au prompt engineering",
+            href: "/ressources/prompt-engineering-guide",
+            after: ".",
+          },
+          {
+            before: "Les équipes déjà à l'aise avec Claude peuvent aller plus loin avec la",
+            anchor: "formation Claude Cowork",
+            href: "https://jeromeiavarone.fr/formation-claude-cowork",
+            after: ", consacrée à l'agent IA de bureau d'Anthropic qui travaille directement dans vos fichiers.",
+          },
+        ],
       },
       {
         h2: "Formation IA via un partenaire Qualiopi",
@@ -281,6 +290,7 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     hubMetaDescription:
       "Agence IA & consultant IA pour PME et ETI : audit IA, stratégie, automatisation et intégration dans vos outils. Cas d'usage à fort ROI livrés en 4 à 8 semaines.",
     hubH1: "Agence IA & consultant IA pour PME et ETI",
+    hubLastModified: "2026-12-02",
     hubLede:
       "Vous voulez tirer parti de l'IA générative sans fascination technologique ? J'identifie les cas d'usage à fort ROI dans votre organisation, je les chiffre et je les mets en œuvre — souvent en 4 à 8 semaines, pour 5 à 20 k€.",
     hubSections: [
@@ -295,6 +305,14 @@ export const SERVICES: Record<ServiceSlug, Service> = {
       {
         h2: "Consultant IA indépendant, pas une ESN",
         body: "Pas d'équipe pléthorique facturée en régie, pas de chatbot plaqué. Un seul interlocuteur du cadrage à la mise en production, facturé au livrable et non au TJM.",
+        links: [
+          {
+            before: "Découvrez comment se déroule un premier rendez-vous avec un",
+            anchor: "consultant IA à Paris",
+            href: "/conseil-ia/paris",
+            after: ".",
+          },
+        ],
       },
     ],
   },

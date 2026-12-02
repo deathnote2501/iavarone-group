@@ -25,20 +25,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const article = getArticle(slug);
   if (!article) return {};
   const url = `${SITE.url}/ressources/${article.slug}`;
+  const title = article.metaTitle ?? article.title;
+  const description = article.metaDescription ?? article.description;
   return {
-    title: article.title,
-    description: article.description,
+    title,
+    description,
     alternates: { canonical: url },
     openGraph: {
       type: "article",
       url,
-      title: article.title,
-      description: article.description,
+      title,
+      description,
       publishedTime: article.datePublished,
       modifiedTime: article.dateModified,
       authors: [SITE.founder.name],
     },
-    twitter: { card: "summary_large_image", title: article.title, description: article.description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -75,6 +77,27 @@ function renderBlock(block: Block, i: number) {
         >
           {block.text}
         </blockquote>
+      );
+    case "link":
+      return (
+        <p key={i} className="mt-4 leading-relaxed text-[var(--color-ink-muted)]">
+          {block.before}{" "}
+          <Link href={block.href} className="font-medium text-[var(--color-brand-blue-ink)] underline">
+            {block.anchor}
+          </Link>
+          {block.after}
+        </p>
+      );
+    case "booking":
+      return (
+        <div key={i} className="mt-6">
+          <Button asChild size="lg">
+            <BookingLink location="milieu">
+              <Calendar className="h-4 w-4" aria-hidden />
+              {BOOKING_CTA.label}
+            </BookingLink>
+          </Button>
+        </div>
       );
   }
 }

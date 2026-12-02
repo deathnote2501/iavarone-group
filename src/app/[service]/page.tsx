@@ -154,22 +154,24 @@ export default async function ServicePage({ params }: PageProps) {
               <h2 className="text-2xl font-semibold tracking-tight">{s.h2}</h2>
               <p className="mt-3 text-[var(--color-ink-muted)]">
                 {s.body}
-                {s.link ? (
-                  <>
-                    {" "}
-                    {s.link.before}{" "}
-                    <a
-                      href={s.link.href}
-                      target="_blank"
-                      rel="noopener"
+              </p>
+              {s.links?.map((link) => {
+                const external = link.href.startsWith("https://");
+                return (
+                  <p key={link.href} className="mt-3 text-[var(--color-ink-muted)]">
+                    {link.before}{" "}
+                    <Link
+                      href={link.href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener" : undefined}
                       className={`font-medium ${COLOR_TEXT[service.color]} hover:underline`}
                     >
-                      {s.link.anchor}
-                    </a>
-                    {s.link.after}
-                  </>
-                ) : null}
-              </p>
+                      {link.anchor}
+                    </Link>
+                    {link.after}
+                  </p>
+                );
+              })}
             </div>
           ))}
         </div>
