@@ -12,7 +12,7 @@ export default function ConfidentialitePage() {
   return (
     <section className="container-page py-16">
       <h1 className="text-4xl font-semibold tracking-tight">Politique de confidentialité</h1>
-      <p className="mt-4 text-sm text-[var(--color-ink-muted)]">Dernière mise à jour : 18 octobre 2026.</p>
+      <p className="mt-4 text-sm text-[var(--color-ink-muted)]">Dernière mise à jour le 2 décembre 2026.</p>
       <div className="prose prose-slate mt-8 max-w-3xl text-[var(--color-ink-muted)]">
         <p>
           Le présent site limite au strict nécessaire la collecte de données personnelles. Aucun cookie
@@ -47,6 +47,28 @@ export default function ConfidentialitePage() {
           mesurer le référencement.
         </p>
 
+        <h2 className="mt-8 text-xl font-semibold text-[var(--color-ink)]">
+          Mesure d’audience anonyme (sans cookie)
+        </h2>
+        <p>
+          Le compteur de {SITE.name}, édité par {SITE.legal.sas}, sert uniquement à produire des
+          statistiques anonymes de fréquentation. Il regroupe les pages vues et les visites par jour,
+          par page, par origine et par type d’appareil (ordinateur, mobile ou tablette). L’origine est
+          réduite au domaine du site précédent ou à un paramètre de campagne quand il est présent.
+          Une page vue compte comme une visite lorsqu’elle ne provient pas d’une autre page de ce site.
+        </p>
+        <p>
+          Le compteur fonctionne sans cookie ni identifiant de visiteur. L’adresse IP et la chaîne
+          d’identification du navigateur servent uniquement à filtrer les robots et à déterminer
+          le type d’appareil pendant la requête. Seuls les totaux sont conservés dans Supabase à
+          Paris (eu-west-3), sans recoupement avec d’autres données.
+        </p>
+        <p>
+          Cette mesure relève de l’exemption de consentement prévue par les règles de la CNIL pour
+          la mesure d’audience. Vous pouvez vous y opposer en activant « Ne pas me pister »
+          (Do Not Track) ou Global Privacy Control dans votre navigateur, ou en utilisant un bloqueur.
+        </p>
+
         <h2 className="mt-8 text-xl font-semibold text-[var(--color-ink)]">Vos droits RGPD</h2>
         <p>
           Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de rectification,
@@ -56,8 +78,7 @@ export default function ConfidentialitePage() {
 
         <h2 className="mt-8 text-xl font-semibold text-[var(--color-ink)]">Hébergement</h2>
         <p>
-          Les données sont hébergées par Vercel Inc. Les e-mails sont traités via les services Google
-          Workspace.
+          Le site est hébergé par Vercel Inc. Les e-mails sont traités via les services Google Workspace.
         </p>
       </div>
     </section>

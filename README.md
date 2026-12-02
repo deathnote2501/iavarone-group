@@ -9,7 +9,8 @@ Vitrine du groupe IAvarone : formation, conseil, agents IA, marques et produits,
 ```sh
 npm ci
 npm run dev
-npm run verify   # lint, types, audit différentiel (site et vidéo), lint/bundle vidéo, build preview et 106 E2E (port 32605 par défaut)
+npm run test:unit
+npm run verify   # lint, types, audit différentiel (site et vidéo), lint/bundle vidéo, build preview et tests E2E (port 32605 par défaut)
 ```
 
 Le build n'appelle pas IndexNow ; `VERCEL_ENV=preview` fait aussi ignorer une invocation explicite du script. Après vérification du déploiement de production, lancer `npm run indexnow`. Le déploiement de la branche `main` sur GitHub est géré par Vercel.
@@ -64,6 +65,28 @@ La page Marques possède une nouvelle illustration de cadrage de projet, à la p
 ## Bandeau cookies (CNIL) — septembre 2026
 
 Règle commune des vitrines (section « Vitrines et sites » de `0_dev/CLAUDE.md`), code dans `src/lib/cookie-consent.ts`. Ici : GA4 `G-MPZM0EYFQE` ; Vercel Analytics, sans cookie, reste hors consentement.
+
+## Compteur de visites maison
+
+Le composant de `src/lib/compteur/` envoie les pages vues à `POST /api/compteur` dès l’affichage.
+Une page vue compte aussi comme une visite si le référent est extérieur au site ou absent. Le hub
+Supabase `iac-hub` (Paris) conserve les totaux par date de Paris, chemin sans paramètres, origine
+réduite au domaine ou à la campagne, et type d’appareil, dans `bi.web_compteur`. La série commence
+le 2 décembre 2026. La connexion Vercel de production, `HUB_COMPTEUR_DATABASE_URL`, autorise
+uniquement l’appel des deux fonctions d’écriture du schéma `compteur`. En local, le secret est
+disponible dans Doppler `jeffrey/dev` et les tests utilisent uniquement le magasin en mémoire.
+
+Le compteur fonctionne sans cookie, stockage navigateur ni identifiant, et ne conserve ni adresse
+IP ni chaîne d’identification du navigateur. Les robots, navigateurs automatisés, aperçus et plages
+IPv4 de centres de données sont écartés. Leurs totaux par motif se lisent dans
+`bi.web_compteur_ecarts`. `/admin` et `/api` sont exclus. Activer « Ne pas me pister » (DNT) ou
+Global Privacy Control (GPC) empêche tout comptage. Un bloqueur peut aussi empêcher l’envoi.
+GA4 se charge uniquement après « Accepter ».
+
+Les fichiers communs sont repris à l’identique depuis `iac_iavarone-conseil`. Régénérer la liste
+IPv4 dans le dépôt de référence avec `node scripts/compteur-centres-de-donnees.mjs`, puis recopier
+le fichier généré. En local, `COMPTEUR_MEMOIRE=1` active un magasin éphémère consultable par
+`GET /api/compteur`. Playwright utilise ce magasin pour `e2e/compteur-visites.spec.ts`.
 
 ## Notre organisation (preuves agence IA et ERP) — octobre 2026
 

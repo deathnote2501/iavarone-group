@@ -8,6 +8,7 @@ import { CookieConsent } from "@/components/cookie-consent/CookieConsent";
 import { CONSENT_BOOTSTRAP_SCRIPT } from "@/lib/cookie-consent";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { CompteurVisites } from "@/lib/compteur/CompteurVisites";
 import { SITE, BRANDS } from "@/lib/site";
 import "./globals.css";
 
@@ -163,6 +164,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <Analytics />
+        <CompteurVisites />
         <ConsentedGoogleAnalytics gaId={GA_ID} />
         <BookingModal />
         {/* Chatbot mutualisé (service iac_chatbot) */}

@@ -10,6 +10,7 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${PORT}`, headless: true },
   webServer: {
     command: `npm run start -- --port ${PORT}`,
+    env: { COMPTEUR_MEMOIRE: '1' },
     url: `http://localhost:${PORT}`,
     timeout: 120_000,
     reuseExistingServer: false,
