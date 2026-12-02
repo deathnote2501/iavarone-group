@@ -14,7 +14,7 @@ test("formation-ia/annecy: title, H1, zone d'intervention and elision", async ({
   expect(text).toContain("entreprises d'Annecy");
   expect(text).not.toContain("de Annecy");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^Formateur IA à Annecy et dans le Grand Annecy/);
-  await expect(page.getByRole("heading", { name: "Formation IA pour les entreprises d'Annecy", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Formation IA pour les entreprises d'Annecy", level: 2, exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Formation création de contenu avec l'IA à Annecy", level: 2 })).toBeVisible();
 });
 
@@ -38,7 +38,10 @@ test("sitemap dates edited routes and omits lastmod on a city without a dated ch
   for (const path of ["/formation-ia/annecy", "/agent-ia/annecy", "/conseil-ia/paris", "/ressources/prompt-engineering-guide", "/marques/kaliopi"]) {
     expect(entry(`https://iavarone-group.fr${path}`)).toContain("<lastmod>2026-12-02");
   }
-  const lyon = entry("https://iavarone-group.fr/formation-ia/lyon");
-  expect(lyon).toContain("/formation-ia/lyon</loc>");
-  expect(lyon).not.toContain("<lastmod>");
+  // Lyon is handed to jeromeiavarone.fr (cannibalisation, 2026-07-27) and stays out of the sitemap:
+  // Roanne is an indexed city without a dated editorial change.
+  const roanne = entry("https://iavarone-group.fr/formation-ia/roanne");
+  expect(roanne).toContain("/formation-ia/roanne</loc>");
+  expect(roanne).not.toContain("<lastmod>");
+  expect(entry("https://iavarone-group.fr/formation-ia/lyon")).toBe("");
 });
