@@ -158,6 +158,13 @@ export function ProductsGrid() {
   return (
     <section className="container-page pb-20" id="produits">
       <ProductDirectory />
+      <p className="mt-6 max-w-2xl text-[var(--color-ink-muted)]">
+        Si votre pipeline ou vos devis demandent encore un tableur à part, découvrez le{" "}
+        <a href="https://crm-ia.fr/" className="font-medium underline underline-offset-4">
+          CRM sur mesure pour les PME
+        </a>{" "}
+        développé par Jérôme Iavarone.
+      </p>
     </section>
   );
 }

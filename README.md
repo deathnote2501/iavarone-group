@@ -27,6 +27,8 @@ Le build n'appelle pas IndexNow ; `VERCEL_ENV=preview` fait aussi ignorer une in
 
 ## SEO / GEO
 
+Depuis le 2 décembre 2026, l’accueil renvoie à la vitrine CRM IA, le hub Conseil IA et la fiche de la marque présentent son offre de développement sur mesure, et la page Organisation renvoie à l’étude de cas du CRM interne. Les quatre liens figurent dans les paragraphes du HTML.
+
 42 URL dans le sitemap (relevé du 7 octobre 2026, `/notre-organisation` comprise ; le README en annonçait 43 avant cet ajout) et 82 pages publiques, dont 38 pages locales volontairement `noindex`. Ces exclusions évitent la cannibalisation entre les sites et ne doivent pas être levées globalement.
 
 La refonte conserve les textes indexables, H1, titres, descriptions, canoniques, JSON-LD et anciens liens internes. Contrôle reproductible :

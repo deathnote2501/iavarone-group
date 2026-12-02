@@ -137,6 +137,15 @@ export default async function BrandPage({ params }: PageProps) {
           </h1>
           <p className={`mt-3 text-xl font-medium ${COLOR_TEXT[color]}`}>{brand.tagline}</p>
           <p className="mt-6 max-w-2xl text-lg text-[var(--color-ink-muted)]">{brand.longDescription}</p>
+          {brand.slug === "crm-ia" && (
+            <p className="mt-4 max-w-2xl text-[var(--color-ink-muted)]">
+              L&apos;offre de{" "}
+              <a href="https://crm-ia.fr/crm-sur-mesure" className="font-medium underline underline-offset-4">
+                développement d&apos;un CRM propriétaire
+              </a>{" "}
+              détaille ce qui est livré, du modèle de données à la reprise de votre historique.
+            </p>
+          )}
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">

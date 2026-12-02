@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((path) => ({
     url: `${SITE.url}${path}`,
     ...(path === "" ? { lastModified: HOME_VIDEO_HERO.updated } : {}),
+    ...(path === ORG_PATH ? { lastModified: "2026-12-02" } : {}),
     changeFrequency: "monthly",
     priority: path === "" ? 1 : path === "/marques" || path === "/references" ? 0.8 : 0.7,
   }));

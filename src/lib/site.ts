@@ -569,7 +569,7 @@ export const CITIES: readonly City[] = [
 
 /** Approved home hero copy, kept separate from legal/booking configuration. */
 export const HOME_VIDEO_HERO = {
-  updated: "2026-11-08",
+  updated: "2026-12-02",
   "title": [
     "Un groupe,",
     "plusieurs expertises."

@@ -201,7 +201,11 @@ export default function NotreOrganisationPage() {
         <p className="mt-4 max-w-3xl text-[var(--color-ink-muted)]">
           L&apos;ERP réunit clients, devis, factures et le suivi des automatisations. L&apos;agent de
           revue hebdomadaire le lit sans le modifier et croise ce qu&apos;il y trouve avec les autres
-          sources avant de proposer une action.
+          sources avant de proposer une action. Retrouvez dans{" "}
+          <a href="https://crm-ia.fr/cas/crm-iavarone-conseil" className="font-medium underline underline-offset-4">
+            l&apos;étude de cas du CRM interne
+          </a>{" "}
+          comment les devis et les relances se retrouvent dans le même dossier client.
         </p>
         <figure className="org-demo" data-demo>
           <ol>

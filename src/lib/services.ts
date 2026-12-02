@@ -301,6 +301,14 @@ export const SERVICES: Record<ServiceSlug, Service> = {
       {
         h2: "Agence d'automatisation IA",
         body: "Au-delà du conseil, je développe et déploie : applications métier, dashboards, intégration de l'IA et automatisations (n8n, Make) dans vos outils existants (Slack, Notion, Gmail, CRM).",
+        links: [
+          {
+            before: "Si l’audit montre que le pipeline actuel ne reflète plus votre façon de vendre, voilà comment je",
+            anchor: "conçois un CRM autour de vos données commerciales",
+            href: "https://crm-ia.fr/crm-sur-mesure",
+            after: ".",
+          },
+        ],
       },
       {
         h2: "Consultant IA indépendant, pas une ESN",
