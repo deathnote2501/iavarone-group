@@ -188,9 +188,9 @@ export const ORG_AGENT_COUNT = ORG_POLES.reduce((n, p) => n + p.agents.length, 0
 /** Shared foundation: where work is exchanged, tracked and done. */
 export const ORG_FOUNDATION = [
   {
-    name: "Slack",
-    verb: "Échanger et valider",
-    text: "Chaque agent a son canal : il y rend compte en dix lignes au plus et y demande une validation par bouton.",
+    name: "Consignes écrites",
+    verb: "Définir les missions",
+    text: "Chaque agent connaît ses objectifs, son périmètre et les décisions qui reviennent au dirigeant.",
   },
   {
     name: "ERP",
@@ -223,7 +223,7 @@ export const ORG_PROOFS: Record<string, { text: string; study?: { href: string; 
     study: { href: ORG_STUDIES.agents, label: "Les agents au travail, sur employe-ia.fr" },
   },
   "agent-ia": {
-    text: "Avant de déployer des agents chez nos clients, nous les faisons travailler chez nous : quatre pôles d'agents aux missions écrites, qui rendent compte dans Slack et laissent les décisions engageantes au dirigeant.",
+    text: "Avant de déployer des agents chez nos clients, nous les faisons travailler chez nous : quatre pôles d'agents aux missions écrites, qui rendent compte dans l’ERP et laissent les décisions engageantes au dirigeant.",
     study: { href: ORG_STUDIES.agents, label: "Les agents au travail, sur employe-ia.fr" },
   },
 };

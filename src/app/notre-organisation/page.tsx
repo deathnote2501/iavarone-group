@@ -42,7 +42,7 @@ const HOW_AGENTS_WORK = [
   {
     icon: ClipboardList,
     title: "Un compte rendu et une trace",
-    text: "Chaque passage se termine par un compte rendu court dans Slack ; l'ERP enregistre son statut, sa durée et son résumé.",
+    text: "L’écran Automatisations de l’ERP regroupe le statut, la durée et le compte rendu de chaque exécution.",
   },
 ];
 

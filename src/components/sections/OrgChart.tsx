@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, MessagesSquare, LayoutDashboard, Wrench, type LucideIcon } from "lucide-react";
+import { ArrowRight, ChevronDown, ClipboardList, LayoutDashboard, Wrench, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SITE } from "@/lib/site";
 import {
@@ -13,7 +13,7 @@ import {
 } from "@/lib/organisation";
 
 const FOUNDATION_ICONS: Record<(typeof ORG_FOUNDATION)[number]["name"], LucideIcon> = {
-  Slack: MessagesSquare,
+  "Consignes écrites": ClipboardList,
   ERP: LayoutDashboard,
   "Outils métier": Wrench,
 };
