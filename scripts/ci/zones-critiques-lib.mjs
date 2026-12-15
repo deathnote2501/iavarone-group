@@ -1,6 +1,5 @@
 /**
- * Copie de iac_usine/ci-kit/preuves/zones-critiques-lib.mjs : ne pas
- * modifier dans le projet, corriger dans ci-kit puis `bin/ci-kit.sh copier`.
+ * Maintenance dans ce dépôt.
  *
  * scripts/ci/zones-critiques.json est la source unique, PROPRE AU PROJET, des
  * chemins où un défaut coûte cher (cloisonnement entre comptes, preuves et

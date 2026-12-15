@@ -1,6 +1,5 @@
 /**
- * Copie de iac_usine/ci-kit/preuves/diff-lib.mjs : ne pas modifier dans le
- * projet, corriger dans ci-kit puis `bin/ci-kit.sh copier <projet>`.
+ * Maintenance dans ce dépôt.
  *
  * Lecture du diff d'une PR, partagée par la couverture du code
  * modifié, la garde des tests et l'audit des dépendances.

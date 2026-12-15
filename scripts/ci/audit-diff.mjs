@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 /**
- * Copie de iac_usine/ci-kit/preuves/audit-diff.mjs : ne pas modifier dans
- * le projet, corriger dans ci-kit puis `bin/ci-kit.sh copier`.
+ * Maintenance dans ce dépôt.
  *
  * Audit différentiel des dépendances (méthode de 0_dev/CLAUDE.md, point 10) :
  * une PR ne bloque que sur les failles high/critical qu'elle AJOUTE ; une
