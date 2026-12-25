@@ -1,0 +1,16 @@
+[
+  {
+    "version": "1.0.1",
+    "title": "Dépendances corrigées",
+    "changes": [
+      "Correction de failles connues dans les bibliothèques du site."
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "title": "Version de départ",
+    "changes": [
+      "Version déjà en production, historique antérieur dans Git."
+    ]
+  }
+]
